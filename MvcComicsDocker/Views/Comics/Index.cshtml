@@ -1,0 +1,27 @@
+﻿@model List<Comic>
+
+    <h1>Comics</h1>
+    <a asp-controller="Comics"
+    asp-action="Create"
+    class="btn btn-primary">
+    Create Comic
+    </a>
+<table>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Imagen</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Comic comic in Model)
+        {
+            <tr>
+                <td>@comic.IdComic</td>
+                <td>@comic.Nombre</td>
+                <td><img src="@comic.Imagen" style="width:70px" /></td>
+            </tr>
+        }
+    </tbody>
+</table>
